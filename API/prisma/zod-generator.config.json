@@ -1,0 +1,23 @@
+{
+  "mode": "custom",
+  "pureModels": true,
+  "variants": {
+    "pure": {
+      "enabled": false
+    },
+    "input": {
+      "enabled": false
+    },
+    "result": {
+      "enabled": false
+    }
+  },
+  "emit": {
+    "enums": true,
+    "objects": false,
+    "crud": false,
+    "results": false,
+    "pureModels": true,
+    "variants": false
+  }
+}

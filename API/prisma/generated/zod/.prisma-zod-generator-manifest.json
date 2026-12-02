@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "generatorVersion": "unknown",
+  "generatedAt": "2026-12-02T09:54:05.227Z",
+  "outputPath": "C:\\Users\\Diego Pérez Rojas\\Desktop\\CoffePlanner\\API\\prisma\\generated\\zod",
+  "files": [
+    "schemas\\enums\\TransactionIsolationLevel.schema.ts",
+    "schemas\\enums\\UserScalarFieldEnum.schema.ts",
+    "schemas\\enums\\OrderScalarFieldEnum.schema.ts",
+    "schemas\\enums\\PaymentScalarFieldEnum.schema.ts",
+    "schemas\\enums\\ProductOrderScalarFieldEnum.schema.ts",
+    "schemas\\enums\\ProductScalarFieldEnum.schema.ts",
+    "schemas\\enums\\SortOrder.schema.ts",
+    "schemas\\enums\\QueryMode.schema.ts",
+    "schemas\\enums\\NullsOrder.schema.ts",
+    "schemas\\enums\\rol.schema.ts",
+    "schemas\\enums\\OrderState.schema.ts",
+    "schemas\\enums\\PaymentState.schema.ts",
+    "schemas\\enums\\category.schema.ts",
+    "schemas\\enums\\allergens.schema.ts"
+  ],
+  "directories": [
+    "schemas\\enums"
+  ],
+  "singleFileMode": false
+}

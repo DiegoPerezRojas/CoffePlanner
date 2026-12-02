@@ -5,9 +5,108 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "./generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+generator zod {
+  provider = "prisma-zod-generator"
+  output   = "./generated/zod"
+}
+
+enum rol {
+  CLIENTE
+  ADMIN
+}
+
+enum OrderState {
+  PENDIENTE
+  PREPARANDO
+  LISTO
+  ENTREGADO
+  CANCELADO
+}
+
+enum PaymentState {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum category {
+  CAFES
+  INFUSIONES
+  REPOSTERIA
+  GALLETAS
+}
+
+enum allergens {
+  GLUTEN
+  HUEVO
+  PESCADO
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  username String
+  password String
+  rol      rol
+  active   Boolean @default(false)
+  purse Int
+
+  orders Order[]
+}
+
+model Order {
+  id         Int        @id @default(autoincrement())
+  client_id  Int
+  startDate  DateTime   @default(now())
+  pickupDate DateTime
+  state      OrderState
+  totalPrice Int
+
+  client        User            @relation(fields: [client_id], references: [id])
+  productOrders Product_Order[]
+}
+
+model Payment {
+  id                Int     @id @default(autoincrement())
+  order_id          Int
+  totalPrice        Int
+  supplier          String?
+  externalReference String?
+
+  state PaymentState
+
+  createdAt DateTime  @default(now())
+  paidAt    DateTime?
+}
+
+model Product_Order {
+  id         Int @id @default(autoincrement())
+  product_id Int
+  order_id   Int
+  quantity   Int
+
+  product Product @relation(fields: [product_id], references: [id])
+  order   Order   @relation(fields: [order_id], references: [id])
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  price       Int
+  image       String?
+  description String
+  available   Boolean @default(false)
+  stock       Int?
+
+  category      category
+  alergenos     allergens
+  productOrders Product_Order[]
 }
