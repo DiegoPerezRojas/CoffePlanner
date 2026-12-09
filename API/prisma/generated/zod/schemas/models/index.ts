@@ -8,3 +8,5 @@ export { OrderSchema } from './Order.schema';
 export { PaymentSchema } from './Payment.schema';
 export { Product_OrderSchema } from './Product_Order.schema';
 export { ProductSchema } from './Product.schema';
+export { PasswordResetTokenSchema } from './PasswordResetToken.schema';
+export { SettingsSchema } from './Settings.schema';

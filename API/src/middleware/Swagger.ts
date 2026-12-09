@@ -1,8 +1,10 @@
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
-import { jsonSchemaTransform,createJsonSchemaTransformObject, jsonSchemaTransformObject } from "fastify-type-provider-zod";
+import { jsonSchemaTransform, createJsonSchemaTransformObject, jsonSchemaTransformObject } from "fastify-type-provider-zod";
 import z from "zod";
 const jsonSchema = z.toJSONSchema(z.globalRegistry);
+const port = Number(process.env.PORT ?? 3001);
+
 
 export async function swaggerMiddleware(app: MyFastifyInstance): Promise<void> {
 	await app.register(fastifySwagger, {
@@ -14,7 +16,10 @@ export async function swaggerMiddleware(app: MyFastifyInstance): Promise<void> {
 				version: "0.1.1"
 			},
 			servers: [
-				{ url: "http://localhost:3000", description: "Development server" },
+				{
+					url: `http://localhost:${port}`,
+					description: "Development server"
+				},
 			],
 			tags: [
 				{ name: "Auth", description: "Auth related end-points" },

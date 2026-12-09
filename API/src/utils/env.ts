@@ -14,6 +14,7 @@ export const env = createEnv({
         RETURN_FULL_ERRORS: z.stringbool().default(false),
         ENVIRONMENT: z.enum(["development", "production", "test"]),
         ALLOWED_ORIGINS: z.string(),
+        DATABASE_URL_POOLED: z.url(),
     },
     runtimeEnv: process.env,
 });

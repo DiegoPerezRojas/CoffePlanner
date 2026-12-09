@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { rol } from "../../prisma/generated/prisma/enums";
+import { rol } from "../../prisma/generated/prisma/enums.js";
 
 const UserSchema = z.object({
     id: z.number().int(),
@@ -33,6 +33,48 @@ const LoginResSuccessSchema = z.object({
 const LogoutReqSchema = z.object({
     refreshToken: z.string()
 });
+const UpdateProfileReqSchema = z.object({
+    email: z.email().optional(),
+    username: z.string().min(3).max(30).optional()
+}).refine(
+    (data) => data.email !== undefined || data.username !== undefined,
+    { message: "Debes proporcionar al menos un campo para modificar" }
+);
+const UpdateUserReqSchema = z.object({
+    username: z.string().min(3).max(30)
+});
+
+const UpdatePasswordReqSchema = z.object({
+    currentPassword: z.string(),
+    newPassword: z.string().min(8).max(72)
+});
+
+
+const ChangePasswordReqSchema = z.object({
+    currentPassword: z.string(),
+    newPassword: z.string().min(8).max(72)
+});
+
+const ForgotPasswordReqSchema = z.object({
+    email: z.email()
+});
+
+const ForgotPasswordResSchema = z.object({
+    messageKey: z.literal("PASSWORD_RECOVERY_REQUESTED"),
+    message: z.string()
+});
+const ResetPasswordReqSchema = z.object({
+    token: z.string().min(1),
+    newPassword: z.string().min(8).max(72)
+});
+
+const ResetPasswordResSchema = z.object({
+    messageKey: z.literal("PASSWORD_RESET_SUCCESS"),
+    message: z.string()
+});
+const UserParamsSchema = z.object({
+    id: z.coerce.number().int().positive()
+});
 
 type LoginReqBasicInterface = z.infer<typeof LoginReqBasicSchema>;
 type LoginReqRefreshTokenInterface = z.infer<typeof LoginReqRefreshTokenSchema>;
@@ -46,7 +88,16 @@ export {
     LoginResSuccessSchema,
     UserSchema,
     RegisterReqSchema,
-    LogoutReqSchema
+    LogoutReqSchema,
+    UpdateProfileReqSchema,
+    ChangePasswordReqSchema,
+    ForgotPasswordReqSchema,
+    ForgotPasswordResSchema,
+    ResetPasswordReqSchema,
+    ResetPasswordResSchema,
+    UpdateUserReqSchema,
+    UpdatePasswordReqSchema,
+    UserParamsSchema
 };
 export type {
     LoginReqBasicInterface,

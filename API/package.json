@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "dependencies": {
     "@fastify/auth": "^5.0.4",
     "@fastify/cookie": "^11.1.5",

@@ -8,9 +8,11 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User.ts'
-export type * from './models/Order.ts'
-export type * from './models/Payment.ts'
-export type * from './models/Product_Order.ts'
-export type * from './models/Product.ts'
-export type * from './commonInputTypes.ts'
+export type * from './models/User.js'
+export type * from './models/Order.js'
+export type * from './models/Payment.js'
+export type * from './models/Product_Order.js'
+export type * from './models/Product.js'
+export type * from './models/PasswordResetToken.js'
+export type * from './models/Settings.js'
+export type * from './commonInputTypes.js'

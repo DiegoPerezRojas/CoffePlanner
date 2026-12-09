@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { defineConfig } from "prisma/config";
+import { defineConfig, env } from "prisma/config";
 
 dotenv.config({ path: "service/.env" });
 
@@ -12,9 +12,9 @@ if (!databaseUrl) {
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
-    path: "prisma/migrations",
+    path: "prisma/migrations"
   },
   datasource: {
-    url: databaseUrl,
-  },
+    url: env("DATABASE_URL")
+  }
 });

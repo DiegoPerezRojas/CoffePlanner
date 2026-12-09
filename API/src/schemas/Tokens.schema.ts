@@ -1,5 +1,5 @@
 import { z, ZodError } from "zod";
-import { rol } from "../../prisma/generated/prisma/enums";
+import { rol } from "../../prisma/generated/prisma/enums.js";
 
 export const AccessTokenSchema = z.object({
 	tokenType: z.enum(["ACCESS"]),

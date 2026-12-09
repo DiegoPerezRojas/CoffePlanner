@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "generatorVersion": "unknown",
-  "generatedAt": "2026-12-02T09:54:05.227Z",
+  "generatedAt": "2026-12-04T12:29:56.012Z",
   "outputPath": "C:\\Users\\Diego Pérez Rojas\\Desktop\\CoffePlanner\\API\\prisma\\generated\\zod",
   "files": [
     "schemas\\enums\\TransactionIsolationLevel.schema.ts",
@@ -10,6 +10,8 @@
     "schemas\\enums\\PaymentScalarFieldEnum.schema.ts",
     "schemas\\enums\\ProductOrderScalarFieldEnum.schema.ts",
     "schemas\\enums\\ProductScalarFieldEnum.schema.ts",
+    "schemas\\enums\\PasswordResetTokenScalarFieldEnum.schema.ts",
+    "schemas\\enums\\SettingsScalarFieldEnum.schema.ts",
     "schemas\\enums\\SortOrder.schema.ts",
     "schemas\\enums\\QueryMode.schema.ts",
     "schemas\\enums\\NullsOrder.schema.ts",
