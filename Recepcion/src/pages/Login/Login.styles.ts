@@ -9,14 +9,13 @@ export const loginScreenStyles = StyleSheet.create({
   screenContainer: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: appColors.screenBackground,
+    backgroundColor: appColors.CardBackground,
   },
   // Mitad izquierda: logotipo grande de la marca
   brandingHalf: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: appColors.screenBackground,
+    justifyContent: 'center'
   },
   largeLogoPlaceholder: {
     width: 120,
@@ -35,52 +34,44 @@ export const loginScreenStyles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: appColors.panelBackgroundLightGray,
+    backgroundColor: appColors.backgroundColor,
   },
-  // Tarjeta rosa con el formulario
-  loginCard: {
-    width: '80%',
-    padding: appSpacing.large,
-    borderRadius: appRadius.medium,
-    backgroundColor: appColors.loginCardPink,
+  Logo: {
+    height:400,
+    marginTop:'-25%'
+
   },
-  welcomeTitleText: {
-    fontSize: 16,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: appColors.textDark,
-    marginBottom: appSpacing.large,
+  Image1: {
+    position: "absolute",
+    top: '65%',
+    right: -100,
+    height: 300,
   },
-  // Campo de texto (correo / contraseña)
-  inputField: {
-    height: 36,
-    paddingHorizontal: appSpacing.medium,
-    marginBottom: appSpacing.medium,
-    borderRadius: appRadius.small,
-    borderWidth: 1,
-    borderColor: appColors.borderGray,
-    backgroundColor: appColors.screenBackground,
-    fontSize: 13,
+  Image2: {
+    position: "absolute",
+    top: '-5%',
+    right: -10,
+    height: 350,
   },
-  // Botón "Ingresa"
-  submitButton: {
-    height: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: appRadius.small,
-    backgroundColor: appColors.panelBackgroundLightGray,
-    marginTop: appSpacing.small,
+  Sphere1: {
+    position: "absolute",
+    width: 250,
+    height: 250,
+    borderRadius: 125,
+    backgroundColor: "#056CF2",
+    bottom: -110,
+    left: -50,
+    opacity: 0.8,
   },
-  submitButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: appColors.textDark,
-  },
-  // Texto inferior con enlace de registro
-  registerPromptText: {
-    marginTop: appSpacing.medium,
-    textAlign: 'center',
-    fontSize: 11,
-    color: appColors.textMuted,
-  },
+  Sphere2: {
+    position: "absolute",
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: "#A3D952",
+    bottom: -80,
+    right: -70,
+    opacity: 0.5,
+
+  }
 });

@@ -8,9 +8,10 @@ export const appColors = {
   secondary: '#A3D952',
   accentOrange: '#E8A26B', // Etiquetas / barras de estado
 
-  screenBackground: '#F2F2F2', // Fondo general de pantalla
+  backgroundColor: '#c8d9fd',
+  secondaryBackgroundColor:'#c7eb928f',
+  CardBackground: '#fcf0f0',
   panelBackgroundLightGray: '#D9D9D9', // Fondo de paneles y tarjetas
-  loginCardPink: '#F8D7DA', // Tarjeta del login
   border: '#172995',
   borderGray: '#C9C9C9', // Bordes finos
 
@@ -21,7 +22,7 @@ export const appColors = {
   overlayDark: 'rgba(0,0,0,0.55)', // Fondo oscurecido tras un modal
 
   text: '#2E2E2E',
-  textSecondary: '',
+  textSecondary: '#465cd6',
   textDark: '#1E1E1E', // Texto principal
   textMuted: '#7A7A7A', // Texto secundario
 };

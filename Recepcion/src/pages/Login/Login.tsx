@@ -1,48 +1,34 @@
-// LoginScreen.tsx
-// Pantalla de inicio de sesión. Solo diseño: sin validación ni navegación.
-
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { loginScreenStyles } from './Login.styles';
+import { LoginCard } from "@/components/LoginCard/LoginCard";
+import { Image, View } from "react-native";
+import { loginScreenStyles } from "./Login.styles";
 
 export default function LoginScreen() {
   return (
     <View style={loginScreenStyles.screenContainer}>
-      {/* Mitad izquierda: logotipo y nombre de la marca */}
       <View style={loginScreenStyles.brandingHalf}>
-        <View style={loginScreenStyles.largeLogoPlaceholder} />
-        <Text style={loginScreenStyles.largeBrandNameText}>CoffeePlanner</Text>
+        <Image
+          source={require("../../../assets/icons/Icono_SinFondo.png")}
+          style={loginScreenStyles.Logo}
+          resizeMode="contain" />
+
+        <Image
+          source={require("../../../assets/images/Login_Image1.png")}
+          style={loginScreenStyles.Image1}
+          resizeMode="contain"
+        />
+        <View style={loginScreenStyles.Sphere1} />
+        <View style={loginScreenStyles.Sphere2} />
+
       </View>
 
-      {/* Mitad derecha: tarjeta con el formulario */}
       <View style={loginScreenStyles.formHalf}>
-        <View style={loginScreenStyles.loginCard}>
-          <Text style={loginScreenStyles.welcomeTitleText}>Bienvenido a CoffeePlanner</Text>
+        <Image
+          source={require("../../../assets/images/Login_Image2.png")}
+          style={loginScreenStyles.Image2}
+          resizeMode="contain"
 
-          {/* Campo: correo electrónico */}
-          <TextInput
-            style={loginScreenStyles.inputField}
-            placeholder="ejemplo@email.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-
-          {/* Campo: contraseña */}
-          <TextInput
-            style={loginScreenStyles.inputField}
-            placeholder="contraseña"
-            secureTextEntry
-          />
-
-          {/* Botón de entrada (sin acción) */}
-          <TouchableOpacity style={loginScreenStyles.submitButton}>
-            <Text style={loginScreenStyles.submitButtonText}>Ingresa</Text>
-          </TouchableOpacity>
-
-          {/* Enlace de registro */}
-          <Text style={loginScreenStyles.registerPromptText}>
-            ¿No tienes cuenta? Regístrate
-          </Text>
-        </View>
+        />
+        <LoginCard />
       </View>
     </View>
   );
