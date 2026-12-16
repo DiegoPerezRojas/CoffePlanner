@@ -1,143 +1,276 @@
 // AddProductForm.style.ts
-// Estilos del formulario "Añadir producto" (variantes con y sin stock).
+// Estilos del formulario "Añadir producto".
 
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { appColors, appRadius, appSpacing } from '../../styles/theme';
 
+const screenWidth = Dimensions.get('window').width;
+
 export const addProductFormStyles = StyleSheet.create({
-  // Panel gris que contiene el formulario
   formContainer: {
+    width: screenWidth * 0.9,
+    alignSelf: 'center',
     padding: appSpacing.medium,
-    borderRadius: appRadius.small,
-    backgroundColor: appColors.panelBackgroundLightGray,
+    borderRadius: appRadius.medium,
+    backgroundColor: appColors.panelBackgroundLightGray
   },
-  // Título + botón de cerrar
+
   titleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: appSpacing.small,
   },
+
   formTitleText: {
-    fontSize: 11,
+    fontSize: 22,
+    color: appColors.textDark,
+    fontFamily: "Inter_400Regular"
+  },
+
+  closeIcon: {
+    height: 32,
+    width: 55,
     color: appColors.textDark,
   },
-  closeIconText: {
-    fontSize: 16,
-    color: appColors.textDark,
-  },
-  // Zona blanca de imagen (borde punteado)
+
+  // Zona de imagen: ahora es pulsable y centra su contenido
   imageUploadArea: {
-    height: 70,
+    height: 210,
+    width: 650,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
     marginBottom: appSpacing.medium,
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: appColors.textMuted,
+    borderRadius: appRadius.small,
     backgroundColor: '#FFFFFF',
   },
-  // Cuerpo con tres columnas
+
+  // Texto cuando todavía no hay imagen
+  imageUploadPlaceholderText: {
+    fontSize: 14,
+    color: appColors.textMuted,
+    fontFamily: "Inter_400Regular"
+  },
+
+  // Imagen elegida: ocupa todo el cuadro
+  selectedImagePreview: {
+    width: '100%',
+    height: '100%',
+  },
+
   columnsRow: {
     flexDirection: 'row',
   },
-  leftColumn: { flex: 1.2, marginRight: appSpacing.medium },
+
+  // zIndex alto: la lista de categorías debe quedar por encima de las otras columnas
+  leftColumn: { flex: 1.2, marginRight: appSpacing.medium, zIndex: 20 },
   middleColumn: { flex: 1.2, marginRight: appSpacing.medium },
-  rightColumn: { flex: 1, justifyContent: 'flex-end' },
-  // Etiquetas y campos
+  // Stock arriba y botón de guardar abajo
+  rightColumn: { flex: 1, justifyContent: 'space-between' },
+
   fieldLabelText: {
-    fontSize: 7,
+    fontSize: 14,
     color: appColors.textDark,
-    marginBottom: 2,
+    marginBottom: 3,
+    marginTop: 8,
+    fontFamily: "Inter_600SemiBold"
   },
+
   textInputField: {
-    height: 20,
+    height: 28,
+    width: '90%',
     paddingHorizontal: appSpacing.small,
     marginBottom: appSpacing.small,
     borderRadius: appRadius.circle,
     backgroundColor: '#FFFFFF',
-    fontSize: 8,
+    fontSize: 14,
+    fontFamily: "Inter_400Regular"
   },
+
   descriptionInputField: {
-    height: 40,
+    height: 60,
+    width: '90%',
     paddingHorizontal: appSpacing.small,
-    paddingTop: 4,
+    paddingTop: 5,
     marginBottom: appSpacing.small,
     borderRadius: appRadius.small,
     backgroundColor: '#FFFFFF',
-    fontSize: 6,
+    fontSize: 10,
     textAlignVertical: 'top',
   },
+
+  // Contenedor del selector: sirve de referencia para colocar la lista flotante
+  categoryDropdownWrapper: {
+    width: '90%',
+    zIndex: 20,
+  },
+
+  // Selector de categoría: texto a la izquierda, flecha a la derecha
   categoryDropdownField: {
-    height: 20,
+    height: 28,
+    width: '100%',
     paddingHorizontal: appSpacing.small,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     borderRadius: appRadius.circle,
     backgroundColor: '#FFFFFF',
   },
-  // Fila "Producto con Stock" + botón verde Añadir
-  stockToggleRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 2,
-  },
-  stockOptionTitleText: {
-    fontSize: 8,
+
+  categorySelectedText: {
+    fontSize: 14,
     color: appColors.textDark,
+    fontFamily: "Inter_400Regular"
   },
-  addStockBadge: {
-    paddingHorizontal: appSpacing.small,
-    paddingVertical: 1,
+
+  categoryPlaceholderText: {
+    fontSize: 14,
+    color: appColors.textMuted,
+    fontFamily: "Inter_400Regular"
+  },
+
+  // Lista de opciones flotante: "pestaña" por encima del resto del formulario
+  categoryOptionsList: {
+    position: 'absolute',
+    bottom: 32,   // se abre hacia arriba (selector 28 + 4 de separación); usa top: 32 para abrir hacia abajo
+    left: 0,
+    right: 0,
+    maxHeight: 150,
     borderRadius: appRadius.small,
+    borderWidth: 1,
+    borderColor: appColors.borderGray,
+    backgroundColor: '#FFFFFF',
+    zIndex: 20,
+    elevation: 20, // necesario en Android para que quede por encima
+    shadowColor: '#000000',
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+  },
+
+  categoryOptionItem: {
+    paddingVertical: 8,
+    paddingHorizontal: appSpacing.small,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: appColors.borderGray,
+  },
+
+  categoryOptionText: {
+    fontSize: 14,
+    color: appColors.textDark,
+    fontFamily: "Inter_400Regular"
+  },
+
+  // Botón verde "Añadir": misma altura, ancho y margen que los campos de texto
+  addStockBadge: {
+    height: 28,
+    width: '70%',
+    marginBottom: appSpacing.small,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: appRadius.circle,
     backgroundColor: appColors.successGreen,
   },
-  addStockBadgeText: {
-    fontSize: 7,
+
+  // Botón rojo "Eliminar" (sustituye a "Añadir" cuando el stock está activo)
+  removeStockBadge: {
+    height: 28,
+    width: '70%',
+    marginBottom: appSpacing.small,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: appRadius.circle,
+    backgroundColor: appColors.dangerRed,
+  },
+
+  stockBadgeText: {
+    fontSize: 14,
     fontWeight: '700',
     color: '#FFFFFF',
   },
-  // Etiqueta roja "Cancelar" de la variante con stock
-  cancelStockBadge: {
-    paddingHorizontal: appSpacing.small,
-    paddingVertical: 1,
-    borderRadius: appRadius.small,
-    backgroundColor: appColors.dangerRed,
-  },
+
   helperText: {
-    fontSize: 6,
+    marginTop: 4,
+    fontFamily: "Inter_200ExtraLight",
     color: appColors.textMuted,
     marginBottom: appSpacing.small,
   },
-  // Fila "Producto disponible" con interruptor
+
+  // "Producto disponible": fila más alta y con textos e interruptor mayores
   availabilityRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: appSpacing.medium,
+    marginBottom: appSpacing.small,
+    paddingRight: appSpacing.large,
   },
+
+  availabilityTitleText: {
+    fontSize: 13,
+    color: appColors.textDark,
+    fontFamily: "Inter_600SemiBold"
+  },
+
+  availabilityHelperText: {
+    fontSize: 13,
+    color: appColors.textMuted,
+    fontFamily: "Inter_400Regular"
+  },
+
+  // El interruptor se agranda con scale
+  availabilitySwitch: {
+    transform: [{ scale: 1.3 }],
+  },
+
   allergensButton: {
-    height: 18,
+    height: 30,
     marginTop: appSpacing.small,
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: 'row',      // texto e imagen en la misma línea
+    alignItems: 'center',      // centrados en vertical
+    justifyContent: 'space-around',  // centrados en horizontal
     borderRadius: appRadius.circle,
     backgroundColor: '#FFFFFF',
   },
-  allergensButtonText: {
-    fontSize: 7,
-    fontWeight: '700',
+  allergenIcon: {
+    height:25,
+    marginRight:20
   },
-  // Botón verde "Guardar Producto"
+
+  allergensButtonText: {
+    fontSize: 14,
+    fontFamily: "Inter_700Bold"
+  },
+
+  // Botón de guardar más alto (paddingVertical 6 -> 24)
   saveProductButton: {
-    paddingVertical: appSpacing.medium,
+    width: '85%',
+    alignSelf: 'center',
+    paddingVertical: 14,
     alignItems: 'center',
-    borderRadius: appRadius.small,
+    borderRadius: appRadius.large,
     backgroundColor: appColors.successGreen,
   },
+
   saveProductButtonText: {
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 25,
+    fontFamily: "Inter_600SemiBold",
     color: '#FFFFFF',
     textAlign: 'center',
+  },
+
+  // Capa donde se coloca el selector de alérgenos (encima del formulario, abajo)
+  allergenOverlay: {
+    position: 'absolute',
+    left: appSpacing.medium,
+    right: appSpacing.medium,
+    bottom: appSpacing.medium,
+    zIndex: 10,
+    elevation: 10,
   },
 });

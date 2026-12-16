@@ -1,54 +1,74 @@
 // AllergenSelectorModal.tsx
-// Tarjeta para elegir los alérgenos de un producto. Solo visual: los chips
-// seleccionados llegan por props y no se pueden cambiar.
-// Pensada para colocarse sobre el formulario "Añadir producto".
+// Tarjeta para elegir los alérgenos de un producto.
+//  - Los chips se pueden pulsar (onToggleAllergen)
+//  - La cruz cierra la tarjeta (onClose)
+//  - El contador de abajo cambia según los alérgenos seleccionados
+// La lista de seleccionados vive en el componente padre (AddProductForm).
 
-import React from 'react';
-import { View, Text } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { allergenSelectorModalStyles as styles } from './AllergenSelectorModal.style';
 
 type AllergenSelectorModalProps = {
   availableAllergenNames?: string[]; // Alérgenos que se muestran
   selectedAllergenNames?: string[]; // Alérgenos marcados
+  onToggleAllergen?: (allergenName: string) => void; // Al pulsar un chip
+  onClose?: () => void; // Al pulsar la cruz
 };
 
 export default function AllergenSelectorModal({
   availableAllergenNames = ['Gluten', 'Lácteos', 'Soja'],
-  selectedAllergenNames = ['Gluten', 'Lácteos', 'Soja'],
+  selectedAllergenNames = [],
+  onToggleAllergen,
+  onClose,
 }: AllergenSelectorModalProps) {
+  // Cantidad de alérgenos marcados: se recalcula en cada render
+  const selectedAllergenCount = selectedAllergenNames.length;
+
+  // Texto que sigue al número (singular / plural)
+  const selectedCountLabelText =
+    selectedAllergenCount === 1 ? ' alérgeno seleccionado' : ' alérgenos seleccionados';
+
   return (
     <View style={styles.modalCard}>
       {/* Título y botón de cerrar */}
       <View style={styles.titleRow}>
         <Text style={styles.modalTitleText}>Alérgenos</Text>
-        <Text style={styles.closeIconText}>⊗</Text>
+        <TouchableOpacity onPress={onClose}>
+          <Image
+            source={require('../../../assets/icons/cross-icon.png')}
+            style={styles.closeIcon}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.subtitleText}>
         Selecciona todos los alérgenos que contiene el producto.
       </Text>
 
-      {/* Chips de alérgenos */}
+      {/* Chips de alérgenos: pulsables */}
       <View style={styles.chipsWrapper}>
         {availableAllergenNames.map((allergenName) => {
           const isSelected = selectedAllergenNames.includes(allergenName);
           return (
-            <View
+            <TouchableOpacity
               key={allergenName}
               style={[styles.allergenChip, isSelected && styles.allergenChipSelected]}
+              onPress={() => onToggleAllergen?.(allergenName)}
             >
               <Text style={styles.allergenChipText}>
                 {isSelected ? '✓ ' : ''}
                 {allergenName}
               </Text>
-            </View>
+            </TouchableOpacity>
           );
         })}
       </View>
 
-      {/* Contador */}
+      {/* Contador: número en verde y resto en gris */}
       <Text style={styles.selectedCountText}>
-        {selectedAllergenNames.length} alérgenos seleccionados
+        <Text style={styles.selectedCountNumberText}>{selectedAllergenCount}</Text>
+        {selectedCountLabelText}
       </Text>
     </View>
   );

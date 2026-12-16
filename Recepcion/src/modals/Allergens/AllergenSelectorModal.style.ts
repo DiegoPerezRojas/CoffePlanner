@@ -1,60 +1,87 @@
 // AllergenSelectorModal.style.ts
-// Estilos de la ventana de selección de alérgenos.
+// Estilos de la tarjeta de selección de alérgenos (según el diseño).
 
 import { StyleSheet } from 'react-native';
 import { appColors, appRadius, appSpacing } from '../../styles/theme';
 
 export const allergenSelectorModalStyles = StyleSheet.create({
-  // Tarjeta blanca que se superpone al formulario
+  // Tarjeta clara con esquinas muy redondeadas; el contador queda abajo
   modalCard: {
-    padding: appSpacing.medium,
-    borderRadius: appRadius.medium,
-    backgroundColor: '#FFFFFF',
+    minHeight: 245,
+    paddingHorizontal: appSpacing.large,
+    paddingVertical: appSpacing.large,
+    borderRadius: 28,
+    backgroundColor: '#FDFBFA',
   },
-  // Título + botón cerrar
+
+  // Título a la izquierda y botón de cerrar a la derecha
   titleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+
   modalTitleText: {
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 26,
+    fontFamily: 'Inter_700Bold',
     color: appColors.textDark,
   },
-  closeIconText: {
-    fontSize: 12,
+
+  // Icono de cerrar (círculo con aspa)
+  closeIcon: {
+    width: 36,
+    height: 36,
   },
+
   subtitleText: {
-    fontSize: 7,
+    fontSize: 12,
+    fontFamily: 'Inter_400Regular',
     color: appColors.textDark,
-    marginBottom: appSpacing.small,
+    marginBottom: 20,
   },
-  // Contenedor de chips (varias líneas si hace falta)
+
+  // Chips en fila, con salto de línea y separación entre ellos
   chipsWrapper: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: 14,
+    paddingHorizontal: 12,
   },
+
+  // Chip sin seleccionar: blanco con borde gris
   allergenChip: {
-    paddingVertical: 3,
-    paddingHorizontal: appSpacing.medium,
-    marginRight: appSpacing.small,
-    marginBottom: appSpacing.small,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
     borderRadius: appRadius.circle,
-    backgroundColor: appColors.panelBackgroundLightGray,
+    borderWidth: 1,
+    borderColor: appColors.borderGray,
+    backgroundColor: '#FFFFFF',
   },
-  // Chip seleccionado: naranja con check
+
+  // Chip seleccionado: relleno marrón claro y borde naranja
   allergenChipSelected: {
-    backgroundColor: appColors.accentOrange,
+    backgroundColor: '#D9987A',
+    borderColor: '#E8672A',
   },
+
   allergenChipText: {
-    fontSize: 8,
-    fontWeight: '600',
+    fontSize: 18,
+    fontFamily: 'Inter_400Regular',
     color: appColors.textDark,
   },
+
+  // Contador pegado al fondo de la tarjeta (marginTop: 'auto')
   selectedCountText: {
-    marginTop: appSpacing.small,
-    fontSize: 6,
+    marginTop: 'auto',
+    paddingTop: 12,
+    paddingLeft: 14,
+    fontSize: 12,
+    fontFamily: 'Inter_400Regular',
     color: appColors.textMuted,
+  },
+
+  // El número del contador va en verde
+  selectedCountNumberText: {
+    color: appColors.successGreen,
   },
 });
