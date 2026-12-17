@@ -5,34 +5,41 @@ import { StyleSheet } from 'react-native';
 import { appColors, appRadius, appSpacing } from '../../styles/theme';
 
 export const cartItemRowStyles = StyleSheet.create({
+  // Card más grande: más padding y altura mínima
   rowContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: appSpacing.small,
+    minHeight: 140,
+    padding: appSpacing.large,
   },
-  // Imagen cuadrada del producto
+  // Imagen del producto, más grande
   productImagePlaceholder: {
-    width: 36,
-    height: 36,
-    borderRadius: appRadius.small,
-    backgroundColor: appColors.textMuted,
-    marginRight: appSpacing.small,
-  },
-  productInfoColumn: {
     width: 110,
+    height: 100,
+    borderRadius: appRadius.medium,
+    backgroundColor: appColors.textMuted,
+    marginRight: appSpacing.large,
+  },
+  // Ancho mínimo para que los selectores de todas las filas queden alineados;
+  // flexShrink permite cortar con "…" si el texto no cabe
+  productInfoColumn: {
+    flexShrink: 1,
+    minWidth: 240,
+    marginRight: appSpacing.large,
   },
   productNameText: {
-    fontSize: 9,
-    fontWeight: '700',
+    fontSize: 20,
+    fontFamily: "Inter_600SemiBold",
     color: appColors.textDark,
   },
   productDetailText: {
-    fontSize: 7,
+    fontSize: 20,
     color: appColors.textMuted,
+    fontFamily: "Inter_300Light"
   },
   productPriceText: {
-    fontSize: 8,
-    fontWeight: '700',
+    fontSize: 20,
+    fontFamily: "Inter_900Black",
     color: appColors.textDark,
   },
   // Columna del selector de cantidad
@@ -40,7 +47,7 @@ export const cartItemRowStyles = StyleSheet.create({
     alignItems: 'center',
   },
   quantityCaptionText: {
-    fontSize: 6,
+    fontSize: 20,
     color: appColors.textMuted,
   },
 });

@@ -4,60 +4,93 @@
 import { StyleSheet } from 'react-native';
 import { appColors, appRadius, appSpacing } from '../../styles/theme';
 
+// Azul de la barra de títulos y del botón "Modificar".
+// Si el azul de tu tema es otra clave, cámbiala solo aquí.
+const catalogAccentBlue = appColors.primaryColor;
+
+// Fondo blanco de la fila y de los valores
+const catalogWhite = '#FFFFFF';
+
 export const productCatalogRowStyles = StyleSheet.create({
   rowContainer: {
     flexDirection: 'row',
     alignItems: 'stretch',
+    minHeight: 110,
     borderWidth: 1,
     borderColor: appColors.borderGray,
-    backgroundColor: appColors.backgroundColor,
+    backgroundColor: catalogWhite,
   },
-  // Celda de la imagen
+  // Celda de la imagen (más ancha que antes)
   imageCell: {
-    width: 36,
-    padding: appSpacing.extraSmall,
+    width: 100,
+    padding: appSpacing.small,
   },
+  // Recuadro gris cuando el producto no tiene imagen
   productImagePlaceholder: {
     flex: 1,
     borderRadius: appRadius.small,
     backgroundColor: appColors.panelBackgroundLightGray,
   },
+  // Imagen real del producto
+  productImage: {
+    flex: 1,
+    borderRadius: appRadius.small,
+  },
   // Celdas de datos con proporciones distintas
-  nameCell: { flex: 2, padding: appSpacing.extraSmall, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  priceCell: { flex: 1, padding: appSpacing.extraSmall, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  stockCell: { flex: 1, padding: appSpacing.extraSmall, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  descriptionCell: { flex: 3, padding: appSpacing.extraSmall, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  // Celda de acciones
+  nameCell: { flex: 2, borderLeftWidth: 1, borderColor: appColors.borderGray },
+  priceCell: { flex: 1, borderLeftWidth: 1, borderColor: appColors.borderGray },
+  stockCell: { flex: 1, borderLeftWidth: 1, borderColor: appColors.borderGray },
+  descriptionCell: { flex: 3, borderLeftWidth: 1, borderColor: appColors.borderGray },
+
+  // Barra azul con el título de cada dato
+  columnHeaderBand: {
+    paddingVertical: appSpacing.small,
+    paddingHorizontal: appSpacing.small,
+    backgroundColor: catalogAccentBlue,
+  },
+  columnHeaderText: {
+    fontSize: 14,
+    fontFamily: 'Inter_600SemiBold',
+    color: catalogWhite,
+  },
+  // Zona del valor, sobre fondo blanco y centrada en vertical
+  cellValueArea: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: appSpacing.small,
+    backgroundColor: catalogWhite,
+  },
+  cellValueText: {
+    fontSize: 16,
+    fontFamily: 'Inter_400Regular',
+    color: appColors.textDark,
+  },
+
+  // Celda de acciones (sin barra de título)
   actionsCell: {
     flex: 1.5,
-    padding: appSpacing.extraSmall,
+    padding: appSpacing.small,
     borderLeftWidth: 1,
     borderColor: appColors.borderGray,
     alignItems: 'center',
-  },
-  columnHeaderText: {
-    fontSize: 7,
-    color: appColors.textMuted,
-    marginBottom: 2,
-  },
-  cellValueText: {
-    fontSize: 9,
-    fontWeight: '700',
-    color: appColors.textDark,
+    justifyContent: 'center',
   },
   previewTitleText: {
-    fontSize: 10,
-    fontWeight: '700',
-    marginBottom: 2,
+    fontSize: 16,
+    fontFamily: 'Inter_700Bold',
+    color: appColors.textDark,
+    marginBottom: appSpacing.small,
   },
+  // Botón azul con texto blanco
   modifyButton: {
-    paddingVertical: 2,
-    paddingHorizontal: appSpacing.medium,
+    paddingVertical: 6,
+    paddingHorizontal: appSpacing.large,
     borderRadius: appRadius.small,
-    backgroundColor: appColors.borderGray,
+    backgroundColor: catalogAccentBlue,
   },
   modifyButtonText: {
-    fontSize: 8,
-    fontWeight: '600',
+    fontSize: 14,
+    fontFamily: 'Inter_600SemiBold',
+    color: catalogWhite,
   },
 });

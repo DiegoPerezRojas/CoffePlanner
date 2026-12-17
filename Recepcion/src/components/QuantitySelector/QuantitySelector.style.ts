@@ -11,17 +11,18 @@ export const quantitySelectorStyles = StyleSheet.create({
     alignItems: 'center',
   },
   labelText: {
-    fontSize: 10,
+    fontSize: 20,
     marginRight: appSpacing.medium,
+    fontFamily: "Inter_300Light"
   },
-  // Botón redondo "−" o "+"
-  stepperButtonText: {
-    fontSize: 14,
-    marginHorizontal: appSpacing.extraSmall,
-  },
+  // Número central (el tamaño se puede cambiar con la prop valueFontSize)
   quantityValueText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: "Inter_800ExtraBold",
     marginHorizontal: appSpacing.extraSmall,
   },
+  iconButton: {
+    margin: 7
+
+  }
 });
