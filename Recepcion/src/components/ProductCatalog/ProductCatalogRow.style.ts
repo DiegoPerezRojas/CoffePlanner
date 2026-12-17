@@ -4,23 +4,34 @@
 import { StyleSheet } from 'react-native';
 import { appColors, appRadius, appSpacing } from '../../styles/theme';
 
-// Azul de la barra de títulos y del botón "Modificar".
-// Si el azul de tu tema es otra clave, cámbiala solo aquí.
-const catalogAccentBlue = appColors.primaryColor;
+// Alto común de la fila de títulos: barras de color y "Vista Previa" miden lo mismo
+const catalogHeaderRowHeight = 30;
 
-// Fondo blanco de la fila y de los valores
-const catalogWhite = '#FFFFFF';
+// Barras separadoras verticales entre celdas: color y grosor
+const catalogSeparatorColor = '#000000';
+const catalogSeparatorWidth = 2;
+
+// Barra vertical que separa cada celda de la anterior
+const catalogCellSeparator = {
+  borderLeftWidth: catalogSeparatorWidth,
+  borderLeftColor: catalogSeparatorColor,
+} as const;
 
 export const productCatalogRowStyles = StyleSheet.create({
+  // Sin altura fija: si un texto es largo, salta de línea y la fila crece en vertical
   rowContainer: {
     flexDirection: 'row',
     alignItems: 'stretch',
     minHeight: 110,
-    borderWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderTopWidth: 2,
+    borderTopColor: '#000000',
     borderColor: appColors.borderGray,
-    backgroundColor: catalogWhite,
+    backgroundColor: appColors.CardBackground,
+    marginTop: 15,
   },
-  // Celda de la imagen (más ancha que antes)
+  // Celda de la imagen
   imageCell: {
     width: 100,
     padding: appSpacing.small,
@@ -36,29 +47,31 @@ export const productCatalogRowStyles = StyleSheet.create({
     flex: 1,
     borderRadius: appRadius.small,
   },
-  // Celdas de datos con proporciones distintas
-  nameCell: { flex: 2, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  priceCell: { flex: 1, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  stockCell: { flex: 1, borderLeftWidth: 1, borderColor: appColors.borderGray },
-  descriptionCell: { flex: 3, borderLeftWidth: 1, borderColor: appColors.borderGray },
 
-  // Barra azul con el título de cada dato
+  // Celdas de datos con proporciones distintas y barra vertical a su izquierda
+  nameCell: { flex: 2, ...catalogCellSeparator },
+  priceCell: { flex: 1, ...catalogCellSeparator },
+  stockCell: { flex: 1, ...catalogCellSeparator },
+  descriptionCell: { flex: 3, ...catalogCellSeparator },
+
+  // Barra de color con el título de cada dato
   columnHeaderBand: {
-    paddingVertical: appSpacing.small,
+    height: catalogHeaderRowHeight,
+    justifyContent: 'center',
     paddingHorizontal: appSpacing.small,
-    backgroundColor: catalogAccentBlue,
+    backgroundColor: appColors.accentOrange,
   },
   columnHeaderText: {
     fontSize: 14,
     fontFamily: 'Inter_600SemiBold',
-    color: catalogWhite,
+    color: appColors.CardBackground,
   },
   // Zona del valor, sobre fondo blanco y centrada en vertical
   cellValueArea: {
     flex: 1,
     justifyContent: 'center',
     padding: appSpacing.small,
-    backgroundColor: catalogWhite,
+    backgroundColor: appColors.CardBackground,
   },
   cellValueText: {
     fontSize: 16,
@@ -66,31 +79,35 @@ export const productCatalogRowStyles = StyleSheet.create({
     color: appColors.textDark,
   },
 
-  // Celda de acciones (sin barra de título)
-  actionsCell: {
-    flex: 1.5,
-    padding: appSpacing.small,
-    borderLeftWidth: 1,
-    borderColor: appColors.borderGray,
+  // Celda de acciones: misma estructura que las demás (título arriba, contenido debajo)
+  actionsCell: { flex: 1.5, ...catalogCellSeparator },
+  // "Vista Previa" va en la fila de títulos, con la misma altura que las barras
+  actionsHeaderArea: {
+    height: catalogHeaderRowHeight,
     alignItems: 'center',
     justifyContent: 'center',
   },
   previewTitleText: {
-    fontSize: 16,
-    fontFamily: 'Inter_700Bold',
+    fontSize: 20,
+    fontFamily: 'Inter_800ExtraBold',
     color: appColors.textDark,
-    marginBottom: appSpacing.small,
   },
-  // Botón azul con texto blanco
+  // Botón "Modificar" a la altura de los valores
+  actionsValueArea: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: appSpacing.small,
+  },
   modifyButton: {
-    paddingVertical: 6,
-    paddingHorizontal: appSpacing.large,
-    borderRadius: appRadius.small,
-    backgroundColor: catalogAccentBlue,
+    paddingVertical: 15,
+    paddingHorizontal: 25,
+    borderRadius: appRadius.circle,
+    backgroundColor: appColors.panelBackgroundLightGray,
   },
   modifyButtonText: {
-    fontSize: 14,
+    fontSize: 20,
     fontFamily: 'Inter_600SemiBold',
-    color: catalogWhite,
+    color: appColors.text,
   },
 });

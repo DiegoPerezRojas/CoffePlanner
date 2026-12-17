@@ -1,6 +1,8 @@
 // ProductCatalogRow.tsx
 // Fila del catálogo: imagen, nombre, precio, cantidad, descripción y acciones.
-//  - Cada dato tiene una barra azul arriba con su título y el valor debajo, sobre fondo blanco
+//  - Cada dato tiene una barra de color arriba con su título y el valor debajo
+//  - "Vista Previa" va en la misma fila de títulos, con la misma altura que las barras
+//  - Si un texto es largo, salta de línea y la fila crece en vertical
 //  - Si se pasa productImageUri se muestra la imagen; si no, un recuadro gris
 //  - "Vista Previa" llama a onPreviewPress y "Modificar" llama a onModifyPress
 //  - Si no se pasan funciones, los botones no hacen nada (modo solo visual)
@@ -21,15 +23,14 @@ type ProductCatalogRowProps = {
 // Zona extra alrededor de "Vista Previa" para que sea más fácil pulsarla
 const previewHitSlop = { top: 6, bottom: 6, left: 6, right: 6 };
 
-// Celda de datos: barra azul con el título arriba y el valor debajo
+// Celda de datos: barra de color con el título arriba y el valor debajo
 type CatalogDataCellProps = {
   cellStyle: StyleProp<ViewStyle>; // Define el ancho relativo de la celda
-  headerText: string; // Título que va en la barra azul
-  valueText: string; // Valor que va debajo
-  valueMaxLines?: number; // Líneas máximas del valor (por defecto 1)
+  headerText: string; // Título que va en la barra de color
+  valueText: string; // Valor que va debajo (sin límite de líneas: la fila crece en alto)
 };
 
-function CatalogDataCell({ cellStyle, headerText, valueText, valueMaxLines = 1 }: CatalogDataCellProps) {
+function CatalogDataCell({ cellStyle, headerText, valueText }: CatalogDataCellProps) {
   return (
     <View style={cellStyle}>
       {/* Barra con el título */}
@@ -41,9 +42,7 @@ function CatalogDataCell({ cellStyle, headerText, valueText, valueMaxLines = 1 }
 
       {/* Valor sobre fondo blanco */}
       <View style={styles.cellValueArea}>
-        <Text style={styles.cellValueText} numberOfLines={valueMaxLines}>
-          {valueText}
-        </Text>
+        <Text style={styles.cellValueText}>{valueText}</Text>
       </View>
     </View>
   );
@@ -77,17 +76,21 @@ export default function ProductCatalogRow({
         cellStyle={styles.descriptionCell}
         headerText="Descripción"
         valueText={productDescriptionText}
-        valueMaxLines={2}
       />
 
-      {/* Acciones: vista previa y modificar */}
+      {/* Acciones: "Vista Previa" a la altura de los títulos y "Modificar" a la de los valores */}
       <View style={styles.actionsCell}>
-        <TouchableOpacity onPress={onPreviewPress} hitSlop={previewHitSlop}>
-          <Text style={styles.previewTitleText}>Vista Previa</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.modifyButton} onPress={onModifyPress}>
-          <Text style={styles.modifyButtonText}>Modificar</Text>
-        </TouchableOpacity>
+        <View style={styles.actionsHeaderArea}>
+          <TouchableOpacity onPress={onPreviewPress} hitSlop={previewHitSlop}>
+            <Text style={styles.previewTitleText}>Vista Previa</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.actionsValueArea}>
+          <TouchableOpacity style={styles.modifyButton} onPress={onModifyPress}>
+            <Text style={styles.modifyButtonText}>Modificar</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );

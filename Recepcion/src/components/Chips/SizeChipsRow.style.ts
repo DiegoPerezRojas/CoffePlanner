@@ -22,7 +22,7 @@ export const sizeChipsRowStyles = StyleSheet.create({
     backgroundColor: appColors.accentOrange,
   },
   sizeChipText: {
-    fontSize: 8,
+    fontSize: 15,
     color: appColors.textDark,
   },
 });
